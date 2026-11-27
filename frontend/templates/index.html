@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameTracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #34495e;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .game-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        }
+
+        .game-title {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .game-title {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .game-title:hover {
+            color: #3498db;
+        }
+
+        .add-btn {
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .add-btn:hover {
+            background-color: #27ae60;
+        }
+</style>
+</head>
+<body>
+
+    <h1>GameTracker</h1>
+
+    <p>Manage your video game collection.</p>
+
+    <p>
+       <a class="add-btn" href="/create">Add New Game</a>
+    </p>
+
+    <h2>Game Collection</h2>
+
+    <ul>
+        {% for game in games %}
+            <li class="game-item">
+
+                <a class="game-title" href="/game/{{ game.id }}">
+                    {{ game.title }}
+                </a>
+
+                <div>
+                    <a class="edit-btn" href="/edit/{{ game.id }}">Edit</a>
+
+                    <a class="delete-btn" href="/delete/{{ game.id }}">Delete</a>
+                </div>
+
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ game.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>{{ game.title }}</h1>
+
+    <div class="card">
+        <p><strong>Year:</strong> {{ game.year }}</p>
+        <p><strong>Genre:</strong> {{ game.genre }}</p>
+        <p><strong>Player Mode:</strong> {{ game.player_mode }}</p>
+    </div>
+
+    <a class="back-btn" href="/">Back to Collection</a>
+
+</body>
+</html>
